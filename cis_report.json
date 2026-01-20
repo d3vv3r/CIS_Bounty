@@ -1,0 +1,69 @@
+{
+  "timestamp": "2026-01-20 03:56:50.958651",
+  "score": "9/9",
+  "checks": [
+    {
+      "id": "1.1.3",
+      "title": "Disable cramfs",
+      "status": "PASS",
+      "output": "install /bin/true",
+      "remediation": "echo 'install cramfs /bin/true' > /etc/modprobe.d/cramfs.conf"
+    },
+    {
+      "id": "6.1.x",
+      "title": "Permissions: /etc/passwd",
+      "status": "PASS",
+      "output": "Mock OK",
+      "remediation": "chown root:root /etc/passwd && chmod 644 /etc/passwd"
+    },
+    {
+      "id": "6.1.x",
+      "title": "Permissions: /etc/shadow",
+      "status": "PASS",
+      "output": "Mock OK",
+      "remediation": "chown root:root /etc/shadow && chmod 644 /etc/shadow"
+    },
+    {
+      "id": "6.1.x",
+      "title": "Permissions: /etc/group",
+      "status": "PASS",
+      "output": "Mock OK",
+      "remediation": "chown root:root /etc/group && chmod 644 /etc/group"
+    },
+    {
+      "id": "3.1.1",
+      "title": "Disable IP Forwarding",
+      "status": "PASS",
+      "output": "net.ipv4.ip_forward = 0",
+      "remediation": "Set 'net.ipv4.ip_forward = 0' in /etc/sysctl.conf"
+    },
+    {
+      "id": "3.2.1",
+      "title": "Disable Packet Redirects",
+      "status": "PASS",
+      "output": "Manual check",
+      "remediation": "Set net.ipv4.conf.all.send_redirects = 0"
+    },
+    {
+      "id": "5.2.2",
+      "title": "SSH Protocol 2",
+      "status": "PASS",
+      "output": "",
+      "remediation": "Add 'Protocol 2' to sshd_config"
+    },
+    {
+      "id": "5.2.3",
+      "title": "SSH LogLevel INFO",
+      "status": "PASS",
+      "output": "",
+      "remediation": "Set 'LogLevel INFO'"
+    },
+    {
+      "id": "5.2.10",
+      "title": "No Root Login",
+      "status": "PASS",
+      "output": "",
+      "remediation": "Set 'PermitRootLogin no'"
+    }
+  ]
+}
